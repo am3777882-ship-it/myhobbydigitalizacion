@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Hobby Personal</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      min-height: 100%;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    header h1 {
+      margin: 0 0 15px 0;
+      font-size: 3.5em;
+      position: relative;
+      z-index: 1;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      font-size: 1.3em;
+      opacity: 0.9;
+      margin-bottom: 25px;
+      position: relative;
+      z-index: 1;
+    }
+
+    nav {
+      margin-top: 25px;
+      position: relative;
+      z-index: 1;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-size: 1.05em;
+      transition: all 0.3s ease;
+      padding: 10px 20px;
+      border-radius: 25px;
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      color: #ffd700;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 50px auto;
+      background-color: white;
+      padding: 60px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      min-height: 500px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .back-button {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 12px 30px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 1.1em;
+      font-weight: 600;
+      margin-bottom: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+      cursor: pointer;
+      border: none;
+    }
+
+    .back-button:hover {
+      transform: translateX(-5px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+
+    section h2 {
+      color: #1a1a2e;
+      border-bottom: 4px solid #667eea;
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+      font-size: 2.4em;
+      position: relative;
+      display: inline-block;
+    }
+
+    section h2::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 50%;
+      height: 4px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+    }
+
+    section h3 {
+      color: #667eea;
+      font-size: 1.6em;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+
+    section p {
+      line-height: 2;
+      color: #2d3748;
+      font-size: 1.15em;
+      text-align: justify;
+      margin-bottom: 20px;
+    }
+
+    .intro-card {
+      background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+      padding: 35px;
+      border-radius: 15px;
+      border-left: 5px solid #667eea;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      margin-bottom: 30px;
+    }
+
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+    }
+
+    .stat-number {
+      font-size: 2.8em;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .stat-label {
+      font-size: 1.1em;
+      opacity: 0.95;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 50px;
+      margin: 30px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #667eea, #764ba2);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 35px;
+      padding: 25px;
+      background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -41px;
+      top: 30px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #667eea;
+      border: 3px solid white;
+      box-shadow: 0 0 0 3px #667eea;
+    }
+
+    .timeline-year {
+      color: #667eea;
+      font-weight: bold;
+      font-size: 1.3em;
+      margin-bottom: 10px;
+    }
+
+    .timeline-content {
+      color: #2d3748;
+      line-height: 1.8;
+      font-size: 1.05em;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    ul li {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      margin: 15px 0;
+      padding: 22px 28px;
+      border-radius: 12px;
+      font-size: 1.1em;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+    }
+
+    ul li:hover {
+      transform: translateX(10px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+
+    ul li::before {
+      content: "★ ";
+      color: #ffd700;
+      font-weight: bold;
+      margin-right: 15px;
+      font-size: 1.3em;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .benefit-card {
+      background: white;
+      border: 2px solid #667eea;
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+      border-color: #764ba2;
+    }
+
+    .benefit-icon {
+      font-size: 3.5em;
+      margin-bottom: 15px;
+    }
+
+    .benefit-text {
+      color: #2d3748;
+      font-size: 1.1em;
+      line-height: 1.7;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .gallery-item {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 45px;
+      border-radius: 20px;
+      text-align: center;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 4em;
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.08) rotate(3deg);
+      box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+    }
+
+    .gallery-caption {
+      font-size: 0.3em;
+      margin-top: 15px;
+      color: white;
+      font-weight: 600;
+    }
+
+    .tips-section {
+      background: linear-gradient(135deg, #fff5e6 0%, #ffe4cc 100%);
+      padding: 35px;
+      border-radius: 15px;
+      border-left: 5px solid #ff9800;
+      margin-top: 30px;
+    }
+
+    .tips-section h3 {
+      color: #e65100;
+      margin-top: 0;
+    }
+
+    .tip-item {
+      background: white;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      border-left: 3px solid #ff9800;
+    }
+
+    .tip-item strong {
+      color: #e65100;
+    }
+
+    .links-section {
+      background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+      padding: 35px;
+      border-radius: 15px;
+    }
+
+    .links-list {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .links-list li {
+      background: white;
+      padding: 22px;
+      margin: 15px 0;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      border-left: 4px solid #667eea;
+    }
+
+    .links-list li:hover {
+      transform: translateX(10px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .links-list li::before {
+      content: "🔗";
+      margin-right: 15px;
+      font-size: 1.2em;
+    }
+
+    .links-list a {
+      color: #667eea;
+      text-decoration: none;
+      font-size: 1.15em;
+      font-weight: 600;
+    }
+
+    .links-list a:hover {
+      color: #764ba2;
+      text-decoration: underline;
+    }
+
+    .quote-box {
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+      padding: 30px;
+      border-radius: 15px;
+      border-left: 5px solid #2196f3;
+      margin: 30px 0;
+      font-style: italic;
+      font-size: 1.2em;
+      color: #1565c0;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(33, 150, 243, 0.2);
+    }
+
+    footer {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      text-align: center;
+      padding: 40px;
+      margin-top: 60px;
+      color: white;
+      font-size: 1.1em;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    footer p {
+      margin: 10px 0;
+      color: white;
+    }
+
+    .social-icons {
+      margin-top: 20px;
+      font-size: 2em;
+    }
+
+    .social-icons span {
+      margin: 0 15px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      display: inline-block;
+    }
+
+    .social-icons span:hover {
+      transform: scale(1.2);
+    }
+
+    @media (max-width: 768px) {
+      main {
+        margin: 20px;
+        padding: 30px 20px;
+      }
+
+      header h1 {
+        font-size: 2.2em;
+      }
+
+      .subtitle {
+        font-size: 1.1em;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 8px 8px;
+        font-size: 0.95em;
+        padding: 8px 15px;
+      }
+
+      section h2 {
+        font-size: 1.9em;
+      }
+
+      .timeline {
+        padding-left: 40px;
+      }
+
+      .gallery-item {
+        font-size: 3em;
+        min-height: 180px;
+      }
+
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <header>
+   <h1 id="hobby-title">Mi hobby: Tocar la guitarra</h1>
+   <p class="subtitle">Una pasión que transforma mi vida cada día</p>
+   <nav><a onclick="showPage('inicio')">Inicio</a> <a onclick="showPage('historia')">Mi Historia</a> <a onclick="showPage('porque')">Por qué me gusta</a> <a onclick="showPage('beneficios')">Beneficios</a> <a onclick="showPage('galeria')">Galería</a> <a onclick="showPage('consejos')">Consejos</a> <a onclick="showPage('enlaces')">Enlaces</a>
+   </nav>
+  </header>
+  <main><!-- Página de Inicio -->
+   <div id="inicio" class="page active">
+    <section>
+     <h2>¿De qué va este hobby?</h2>
+     <div class="intro-card">
+      <p id="intro-text">La guitarra es un instrumento musical fascinante que me permite expresar emociones y creatividad. Desde que empecé a tocarla, he descubierto un mundo lleno de acordes, melodías y ritmos que me acompañan en mi día a día. Es más que un simple pasatiempo, es una forma de vida que me conecta con mis emociones más profundas.</p>
+     </div>
+     <div class="stats-container">
+      <div class="stat-card">
+       <div class="stat-number">
+        3+
+       </div>
+       <div class="stat-label">
+        Años practicando
+       </div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-number">
+        50+
+       </div>
+       <div class="stat-label">
+        Canciones aprendidas
+       </div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-number">
+        ∞
+       </div>
+       <div class="stat-label">
+        Horas de disfrute
+       </div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-number">
+        15+
+       </div>
+       <div class="stat-label">
+        Estilos explorados
+       </div>
+      </div>
+     </div>
+     <div class="quote-box">
+      "La música es el lenguaje universal de la humanidad. La guitarra es mi forma de hablarlo."
+     </div>
+    </section>
+   </div><!-- Página de Historia -->
+   <div id="historia" class="page"><button class="back-button" onclick="showPage('inicio')">← Volver</button>
+    <section>
+     <h2>Mi Historia con la Guitarra</h2>
+     <div class="intro-card">
+      <p id="history-text">Todo comenzó cuando tenía 12 años y vi un concierto en vivo que cambió mi perspectiva sobre la música. Desde ese momento, supe que quería aprender a tocar la guitarra. Mis padres me regalaron mi primera guitarra acústica para mi cumpleaños, y desde entonces no he dejado de practicar y mejorar.</p>
+     </div>
+     <div class="timeline">
+      <div class="timeline-item">
+       <div class="timeline-year">
+        2022 - El Comienzo
+       </div>
+       <div class="timeline-content">
+        Recibí mi primera guitarra acústica. Los primeros meses fueron desafiantes, aprendiendo acordes básicos y desarrollando callos en los dedos. Cada pequeño progreso se sentía como un gran logro.
+       </div>
+      </div>
+      <div class="timeline-item">
+       <div class="timeline-year">
+        2023 - Desarrollo
+       </div>
+       <div class="timeline-content">
+        Empecé a tomar clases formales y a practicar diariamente. Aprendí mis primeras canciones completas y comencé a entender la teoría musical. La guitarra se convirtió en mi compañera diaria.
+       </div>
+      </div>
+      <div class="timeline-item">
+       <div class="timeline-year">
+        2024 - Expansión
+       </div>
+       <div class="timeline-content">
+        Exploré diferentes estilos musicales: rock, blues, flamenco y música clásica. Participé en mi primera jam session con otros músicos, una experiencia inolvidable que amplió mis horizontes musicales.
+       </div>
+      </div>
+      <div class="timeline-item">
+       <div class="timeline-year">
+        2025 - El Presente
+       </div>
+       <div class="timeline-content">
+        Continúo perfeccionando mi técnica y explorando nuevos géneros. La guitarra se ha convertido en una parte fundamental de mi identidad y mi forma de expresión personal.
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Página de Por qué me gusta -->
+   <div id="porque" class="page"><button class="back-button" onclick="showPage('inicio')">← Volver</button>
+    <section>
+     <h2>Por qué me gusta</h2>
+     <ul>
+      <li id="reason-1">Me ayuda a relajarme después de un largo día y liberar el estrés acumulado</li>
+      <li id="reason-2">Puedo tocar mis canciones favoritas y sentir una conexión especial con la música</li>
+      <li id="reason-3">Es una forma única de expresión artística que me permite comunicar emociones sin palabras</li>
+     </ul>
+     <h3>Lo que más disfruto</h3>
+     <p>La guitarra me ha enseñado disciplina, paciencia y perseverancia. Cada vez que domino una técnica nueva o aprendo una canción difícil, experimento una sensación de logro increíble. Además, me encanta la versatilidad del instrumento: puedo tocar desde baladas suaves hasta rock energético, adaptándome siempre a mi estado de ánimo.</p>
+     <p>Lo más fascinante es cómo la música puede transformar un momento ordinario en algo extraordinario. Una simple melodía puede cambiar completamente la atmósfera de una habitación y conectar con las personas de una manera que las palabras nunca podrían.</p>
+    </section>
+   </div><!-- Página de Beneficios -->
+   <div id="beneficios" class="page"><button class="back-button" onclick="showPage('inicio')">← Volver</button>
+    <section>
+     <h2>Beneficios que he Experimentado</h2>
+     <div class="benefits-grid">
+      <div class="benefit-card">
+       <div class="benefit-icon">
+        🧠
+       </div>
+       <div class="benefit-text" id="benefit-1">
+        Mejora la concentración y la memoria, desarrollando nuevas conexiones neuronales
+       </div>
+      </div>
+      <div class="benefit-card">
+       <div class="benefit-icon">
+        💪
+       </div>
+       <div class="benefit-text" id="benefit-2">
+        Fortalece la coordinación mano-ojo y desarrolla la destreza manual
+       </div>
+      </div>
+      <div class="benefit-card">
+       <div class="benefit-icon">
+        😊
+       </div>
+       <div class="benefit-text" id="benefit-3">
+        Reduce el estrés y la ansiedad, mejorando el bienestar emocional general
+       </div>
+      </div>
+     </div>
+     <h3>Impacto en mi vida diaria</h3>
+     <p>La práctica constante de la guitarra ha mejorado mi capacidad de concentración en otras áreas de mi vida. He notado que soy más paciente y persistente cuando enfrento desafíos, ya sea en mis estudios o en proyectos personales. La disciplina que he desarrollado al practicar diariamente se ha transferido a otros aspectos de mi rutina.</p>
+     <p>Además, tocar la guitarra me ha ayudado a conectar con otras personas que comparten esta pasión. He conocido amigos increíbles en clases de música y eventos, creando una comunidad que valora el arte y la creatividad.</p>
+    </section>
+   </div><!-- Página de Galería -->
+   <div id="galeria" class="page"><button class="back-button" onclick="showPage('inicio')">← Volver</button>
+    <section>
+     <h2>Galería Musical</h2>
+     <div class="gallery">
+      <div class="gallery-item">
+       🎸 
+       <div class="gallery-caption">
+        Mi instrumento
+       </div>
+      </div>
+      <div class="gallery-item">
+       🎵 
+       <div class="gallery-caption">
+        Partituras
+       </div>
+      </div>
+      <div class="gallery-item">
+       🎶 
+       <div class="gallery-caption">
+        Melodías
+       </div>
+      </div>
+      <div class="gallery-item">
+       🎼 
+       <div class="gallery-caption">
+        Composiciones
+       </div>
+      </div>
+      <div class="gallery-item">
+       🎤 
+       <div class="gallery-caption">
+        Interpretación
+       </div>
+      </div>
+      <div class="gallery-item">
+       🎧 
+       <div class="gallery-caption">
+        Práctica
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Página de Consejos -->
+   <div id="consejos" class="page"><button class="back-button" onclick="showPage('inicio')">← Volver</button>
+    <section>
+     <h2>Consejos para Principiantes</h2>
+     <div class="tips-section">
+      <h3>💡 Tips que me hubiera gustado conocer al empezar</h3>
+      <div class="tip-item"><strong>1. Practica con constancia:</strong> Es mejor practicar 20 minutos cada día que 3 horas una vez a la semana. La regularidad es clave para desarrollar memoria muscular y mejorar tu técnica.
+      </div>
+      <div class="tip-item"><strong>2. No tengas miedo de cometer errores:</strong> Los errores son parte esencial del aprendizaje. Cada nota equivocada te acerca más a la perfección. Sé paciente contigo mismo y disfruta el proceso.
+      </div>
+      <div class="tip-item"><strong>3. Aprende canciones que te gusten:</strong> La motivación es fundamental. Si practicas canciones que realmente disfrutas, será mucho más fácil mantener la disciplina y la pasión por aprender.
+      </div>
+      <div class="tip-item"><strong>4. Cuida tu postura:</strong> Una buena postura previene lesiones y facilita la técnica. Mantén la espalda recta, los hombros relajados y la guitarra bien apoyada.
+      </div>
+      <div class="tip-item"><strong>5. Aprende teoría musical básica:</strong> Entender conceptos como escalas, acordes y ritmos te ayudará a progresar más rápido y a comprender mejor la música que tocas.
+      </div>
+     </div>
+    </section>
+   </div><!-- Página de Enlaces -->
+   <div id="enlaces" class="page"><button class="back-button" onclick="showPage('inicio')">← Volver</button>
+    <section>
+     <h2>Recursos Recomendados</h2>
+     <div class="links-section">
+      <h3>📚 Sitios web que me han ayudado</h3>
+      <ul class="links-list">
+       <li><a href="https://www.guitartricks.com" target="_blank" rel="noopener noreferrer">Guitar Tricks - Lecciones online completas para todos los niveles</a></li>
+       <li><a href="https://www.ultimate-guitar.com" target="_blank" rel="noopener noreferrer">Ultimate Guitar - La mayor colección de acordes y tabs del mundo</a></li>
+       <li><a href="https://www.youtube.com/results?search_query=aprende+guitarra" target="_blank" rel="noopener noreferrer">Tutoriales en YouTube - Videos gratuitos para aprender técnicas</a></li>
+       <li><a href="https://www.justinguitar.com" target="_blank" rel="noopener noreferrer">JustinGuitar - Curso estructurado y gratuito para principiantes</a></li>
+       <li><a href="https://www.musictheory.net" target="_blank" rel="noopener noreferrer">Music Theory - Aprende teoría musical de forma interactiva</a></li>
+      </ul>
+     </div>
+    </section>
+   </div>
+  </main>
+  <footer>
+   <p id="footer-text">Creado por Andrei Raul – 2025</p>
+   <p>Página web sobre mi hobby favorito</p>
+   <div class="social-icons"><span>🎸</span> <span>🎵</span> <span>🎶</span>
+   </div>
+  </footer>
+  <script>
+    const defaultConfig = {
+      hobby_title: "Mi hobby: Tocar la guitarra",
+      student_name: "Andrei Raul",
+      intro_text: "La guitarra es un instrumento musical fascinante que me permite expresar emociones y creatividad. Desde que empecé a tocarla, he descubierto un mundo lleno de acordes, melodías y ritmos que me acompañan en mi día a día. Es más que un simple pasatiempo, es una forma de vida que me conecta con mis emociones más profundas.",
+      history_text: "Todo comenzó cuando tenía 12 años y vi un concierto en vivo que cambió mi perspectiva sobre la música. Desde ese momento, supe que quería aprender a tocar la guitarra. Mis padres me regalaron mi primera guitarra acústica para mi cumpleaños, y desde entonces no he dejado de practicar y mejorar.",
+      reason_1: "Me ayuda a relajarme después de un largo día y liberar el estrés acumulado",
+      reason_2: "Puedo tocar mis canciones favoritas y sentir una conexión especial con la música",
+      reason_3: "Es una forma única de expresión artística que me permite comunicar emociones sin palabras",
+      benefit_1: "Mejora la concentración y la memoria, desarrollando nuevas conexiones neuronales",
+      benefit_2: "Fortalece la coordinación mano-ojo y desarrolla la destreza manual",
+      benefit_3: "Reduce el estrés y la ansiedad, mejorando el bienestar emocional general",
+      background_color: "#667eea",
+      header_color: "#1a1a2e",
+      text_color: "#2d3748",
+      primary_color: "#667eea",
+      accent_color: "#ffd700",
+      font_family: "Segoe UI",
+      font_size: 16
+    };
+
+    function showPage(pageId) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => {
+        page.classList.remove('active');
+      });
+      document.getElementById(pageId).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    async function onConfigChange(config) {
+      const hobbyTitle = config.hobby_title || defaultConfig.hobby_title;
+      const studentName = config.student_name || defaultConfig.student_name;
+      const introText = config.intro_text || defaultConfig.intro_text;
+      const historyText = config.history_text || defaultConfig.history_text;
+      const reason1 = config.reason_1 || defaultConfig.reason_1;
+      const reason2 = config.reason_2 || defaultConfig.reason_2;
+      const reason3 = config.reason_3 || defaultConfig.reason_3;
+      const benefit1 = config.benefit_1 || defaultConfig.benefit_1;
+      const benefit2 = config.benefit_2 || defaultConfig.benefit_2;
+      const benefit3 = config.benefit_3 || defaultConfig.benefit_3;
+      
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const headerColor = config.header_color || defaultConfig.header_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+
+      document.getElementById('hobby-title').textContent = hobbyTitle;
+      document.getElementById('intro-text').textContent = introText;
+      document.getElementById('history-text').textContent = historyText;
+      document.getElementById('reason-1').textContent = reason1;
+      document.getElementById('reason-2').textContent = reason2;
+      document.getElementById('reason-3').textContent = reason3;
+      document.getElementById('benefit-1').textContent = benefit1;
+      document.getElementById('benefit-2').textContent = benefit2;
+      document.getElementById('benefit-3').textContent = benefit3;
+      document.getElementById('footer-text').textContent = `Creado por ${studentName} – 2025`;
+
+      document.body.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${adjustColorBrightness(backgroundColor, -20)} 100%)`;
+
+      const header = document.querySelector('header');
+      header.style.background = `linear-gradient(135deg, ${headerColor} 0%, ${adjustColorBrightness(headerColor, -10)} 100%)`;
+
+      const footer = document.querySelector('footer');
+      footer.style.background = `linear-gradient(135deg, ${headerColor} 0%, ${adjustColorBrightness(headerColor, -10)} 100%)`;
+
+      const allText = document.querySelectorAll('section p, .intro-card p, .timeline-content, .tip-item');
+      allText.forEach(el => {
+        el.style.color = textColor;
+      });
+
+      const headings = document.querySelectorAll('section h2');
+      headings.forEach(h2 => {
+        h2.style.color = headerColor;
+        h2.style.borderBottomColor = primaryColor;
+      });
+
+      const navLinks = document.querySelectorAll('nav a');
+      navLinks.forEach(link => {
+        link.addEventListener('mouseenter', function() {
+          this.style.color = accentColor;
+        });
+        link.addEventListener('mouseleave', function() {
+          this.style.color = 'white';
+        });
+      });
+
+      const reasonItems = document.querySelectorAll('#porque ul li');
+      reasonItems.forEach(item => {
+        item.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${adjustColorBrightness(primaryColor, -20)} 100%)`;
+      });
+
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      galleryItems.forEach(item => {
+        item.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${adjustColorBrightness(primaryColor, -20)} 100%)`;
+      });
+
+      const statCards = document.querySelectorAll('.stat-card');
+      statCards.forEach(card => {
+        card.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${adjustColorBrightness(primaryColor, -20)} 100%)`;
+      });
+
+      const linksListItems = document.querySelectorAll('.links-list li');
+      linksListItems.forEach(item => {
+        item.style.borderLeftColor = primaryColor;
+      });
+
+      const links = document.querySelectorAll('.links-list a');
+      links.forEach(link => {
+        link.style.color = primaryColor;
+      });
+
+      const benefitCards = document.querySelectorAll('.benefit-card');
+      benefitCards.forEach(card => {
+        card.style.borderColor = primaryColor;
+      });
+
+      const backButtons = document.querySelectorAll('.back-button');
+      backButtons.forEach(btn => {
+        btn.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${adjustColorBrightness(primaryColor, -20)} 100%)`;
+      });
+
+      const baseFontStack = 'Tahoma, Geneva, Verdana, sans-serif';
+      document.body.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+
+      document.querySelector('header h1').style.fontSize = `${fontSize * 3.5}px`;
+      document.querySelector('.subtitle').style.fontSize = `${fontSize * 1.3}px`;
+      document.querySelectorAll('nav a').forEach(el => {
+        el.style.fontSize = `${fontSize * 1.05}px`;
+      });
+      document.querySelectorAll('section h2').forEach(el => {
+        el.style.fontSize = `${fontSize * 2.4}px`;
+      });
+      document.querySelectorAll('section h3').forEach(el => {
+        el.style.fontSize = `${fontSize * 1.6}px`;
+      });
+      document.querySelectorAll('section p').forEach(el => {
+        el.style.fontSize = `${fontSize * 1.15}px`;
+      });
+      document.querySelectorAll('ul li').forEach(el => {
+        el.style.fontSize = `${fontSize * 1.1}px`;
+      });
+      document.querySelectorAll('.stat-number').forEach(el => {
+        el.style.fontSize = `${fontSize * 2.8}px`;
+      });
+      document.querySelectorAll('.benefit-text').forEach(el => {
+        el.style.fontSize = `${fontSize * 1.1}px`;
+      });
+    }
+
+    function adjustColorBrightness(hex, percent) {
+      const num = parseInt(hex.replace('#', ''), 16);
+      const amt = Math.round(2.55 * percent);
+      const R = Math.max(0, Math.min(255, (num >> 16) + amt));
+      const G = Math.max(0, Math.min(255, (num >> 8 & 0x00FF) + amt));
+      const B = Math.max(0, Math.min(255, (num & 0x0000FF) + amt));
+      return '#' + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.header_color || defaultConfig.header_color,
+            set: (value) => {
+              config.header_color = value;
+              window.elementSdk.setConfig({ header_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              window.elementSdk.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["hobby_title", config.hobby_title || defaultConfig.hobby_title],
+        ["student_name", config.student_name || defaultConfig.student_name],
+        ["intro_text", config.intro_text || defaultConfig.intro_text],
+        ["history_text", config.history_text || defaultConfig.history_text],
+        ["reason_1", config.reason_1 || defaultConfig.reason_1],
+        ["reason_2", config.reason_2 || defaultConfig.reason_2],
+        ["reason_3", config.reason_3 || defaultConfig.reason_3],
+        ["benefit_1", config.benefit_1 || defaultConfig.benefit_1],
+        ["benefit_2", config.benefit_2 || defaultConfig.benefit_2],
+        ["benefit_3", config.benefit_3 || defaultConfig.benefit_3]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a71c631a4000fee',t:'MTc2NDU4MzYxMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
